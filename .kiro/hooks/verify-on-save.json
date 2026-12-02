@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Lint, typecheck and test on save",
+      "trigger": "PostFileSave",
+      "description": "Runs lint, typecheck and tests whenever a source file is saved.",
+      "matcher": "src/.*\\.(ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "npm run lint && npm run typecheck && npm test",
+        "timeout": 120
+      }
+    }
+  ]
+}

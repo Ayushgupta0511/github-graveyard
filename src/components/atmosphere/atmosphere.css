@@ -1,0 +1,159 @@
+.ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- Night scene ---------- */
+.night {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--c-void);
+}
+
+.night__sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 70% 28%, rgba(58, 36, 104, 0.55), transparent 70%),
+    linear-gradient(180deg, #05020c 0%, var(--c-void) 22%, var(--c-indigo-deep) 62%, var(--c-indigo) 100%);
+}
+
+.night__moon {
+  position: absolute;
+  top: clamp(40px, 9vh, 100px);
+  right: clamp(8%, 14vw, 20%);
+  width: clamp(120px, 24vmin, 260px);
+  aspect-ratio: 1;
+}
+.night__moon::before {
+  content: '';
+  position: absolute;
+  inset: -90%;
+  background: radial-gradient(circle, rgba(237, 231, 217, 0.22) 0%, rgba(124, 255, 178, 0.07) 35%, transparent 62%);
+}
+.night__moon-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 32%, rgba(0, 0, 0, 0.16) 0 7%, transparent 8%),
+    radial-gradient(circle at 62% 56%, rgba(0, 0, 0, 0.12) 0 11%, transparent 12%),
+    radial-gradient(circle at 44% 74%, rgba(0, 0, 0, 0.1) 0 6%, transparent 7%),
+    radial-gradient(circle at 36% 34%, #fbf6e8, var(--c-bone) 55%, #c9c1ad 100%);
+  box-shadow: 0 0 60px 12px rgba(237, 231, 217, 0.35), 0 0 160px 40px rgba(124, 255, 178, 0.12);
+}
+
+.night__tree {
+  position: absolute;
+  left: clamp(-30px, 4vw, 90px);
+  bottom: 18%;
+  height: clamp(200px, 48vh, 460px);
+  width: auto;
+  color: #07030f;
+  filter: drop-shadow(0 0 18px rgba(124, 255, 178, 0.06));
+}
+
+.night__ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  background:
+    radial-gradient(ellipse 120% 100% at 50% 0%, #0a0518 0%, #05020c 70%);
+  border-top: 1px solid rgba(124, 255, 178, 0.05);
+}
+
+.night__fence {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18%;
+  height: clamp(60px, 14vh, 130px);
+  color: #06030d;
+}
+
+/* ---------- Fog ---------- */
+.fog {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fog__layer {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+  will-change: transform;
+}
+
+.fog__layer--1 {
+  bottom: 0;
+  height: 46%;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(ellipse 28% 46% at 25% 70%, rgba(180, 170, 230, 0.32), transparent),
+    radial-gradient(ellipse 24% 38% at 70% 55%, rgba(150, 140, 210, 0.26), transparent);
+  animation: fog-drift 70s linear infinite;
+}
+.fog__layer--2 {
+  bottom: 6%;
+  height: 40%;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(ellipse 30% 42% at 40% 60%, rgba(124, 255, 178, 0.1), transparent),
+    radial-gradient(ellipse 22% 36% at 82% 50%, rgba(200, 190, 240, 0.2), transparent);
+  animation: fog-drift 105s linear infinite reverse;
+}
+.fog__layer--3 {
+  bottom: -4%;
+  height: 34%;
+  opacity: 0.6;
+  background-image:
+    radial-gradient(ellipse 34% 44% at 20% 70%, rgba(220, 215, 245, 0.22), transparent),
+    radial-gradient(ellipse 26% 40% at 62% 62%, rgba(170, 160, 225, 0.2), transparent);
+  animation: fog-drift 48s linear infinite;
+}
+
+@keyframes fog-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* ---------- Entrance sequence: fog, then moon, then silhouettes ---------- */
+.night--enter .fog--enter {
+  animation: fog-roll-in 2.2s var(--ease-out) both;
+}
+.night--enter .night__moon {
+  animation: moon-rise 2.4s var(--ease-out) 0.9s both;
+}
+.night--enter .night__tree,
+.night--enter .night__fence {
+  animation: fade-up 2s ease-out 1.3s both;
+}
+
+@keyframes fog-roll-in {
+  from { opacity: 0; transform: translate3d(-18%, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes moon-rise {
+  from { opacity: 0; transform: translate3d(0, 40px, 0) scale(0.92); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes fade-up {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fog__layer {
+    animation: none !important;
+  }
+}

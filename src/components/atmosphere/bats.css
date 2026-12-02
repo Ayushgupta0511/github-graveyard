@@ -1,0 +1,37 @@
+.bats {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bat {
+  position: absolute;
+  left: 0;
+  animation: bat-cross var(--dur) linear forwards;
+  will-change: transform;
+}
+.bat__svg {
+  display: block;
+  transform: scale(calc(var(--s) * var(--flip)), var(--s));
+  fill: #0e0820;
+  stroke: rgba(124, 255, 178, 0.35);
+  stroke-width: 0.8;
+  filter: drop-shadow(0 0 4px rgba(124, 255, 178, 0.25));
+}
+.bat__wing {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bat-flap 0.28s ease-in-out infinite alternate;
+}
+.bat__wing--l { transform-origin: 100% 100%; }
+.bat__wing--r { transform-origin: 0% 100%; animation-delay: 0s; }
+
+@keyframes bat-cross {
+  from { transform: translate3d(var(--from), 0, 0); }
+  to { transform: translate3d(var(--to), 0, 0); }
+}
+@keyframes bat-flap {
+  from { transform: scaleY(1) rotate(0deg); }
+  to { transform: scaleY(0.35) rotate(0deg); }
+}

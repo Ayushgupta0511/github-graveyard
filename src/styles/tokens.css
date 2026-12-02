@@ -1,0 +1,30 @@
+:root {
+  --c-void: #0b0614;
+  --c-night: #120a22;
+  --c-indigo: #1d1240;
+  --c-indigo-deep: #150d30;
+  --c-violet: #3a2468;
+  --c-green: #7cffb2;
+  --c-green-dim: #3fae78;
+  --c-bone: #ede7d9;
+  --c-bone-dim: #b9b2a2;
+  --c-stone: #8b8696;
+  --c-stone-dark: #4a4556;
+  --c-blood: #d6334a;
+  --c-blood-dark: #7a1424;
+  --c-candle: #ffb347;
+
+  --font-display: 'Creepster', 'UnifrakturCook', cursive;
+  --font-gothic: 'UnifrakturCook', 'Creepster', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --glow-green: 0 0 12px rgba(124, 255, 178, 0.55), 0 0 32px rgba(124, 255, 178, 0.3);
+  --focus-ring: 0 0 0 3px var(--c-void), 0 0 0 5px var(--c-green);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --z-scene: 1;
+  --z-lantern: 5; /* above the scene, below all UI chrome */
+  --z-ui: 10;
+  --z-modal: 80;
+  --z-wipe: 100;
+}

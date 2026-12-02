@@ -1,0 +1,141 @@
+.gy {
+  --row0-bottom: 7%;
+  --row1-bottom: 15%;
+  --tomb-w: 200px;
+  position: relative;
+  height: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--c-void);
+}
+
+.gy__sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 70% 22%, rgba(58, 36, 104, 0.55), transparent 70%),
+    linear-gradient(180deg, #05020c 0%, var(--c-void) 20%, var(--c-indigo-deep) 60%, var(--c-indigo) 100%);
+}
+
+.gy__moon {
+  position: absolute;
+  top: 12%;
+  right: 12%;
+  width: clamp(90px, 16vmin, 190px);
+  aspect-ratio: 1;
+  will-change: transform;
+}
+.gy__moon::before {
+  content: '';
+  position: absolute;
+  inset: -90%;
+  background: radial-gradient(circle, rgba(237, 231, 217, 0.2) 0%, rgba(124, 255, 178, 0.06) 35%, transparent 62%);
+}
+
+.gy__layer {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+}
+.gy__layer .art {
+  display: block;
+}
+.gy__layer--hills-far { bottom: 24%; height: 260px; opacity: 0.95; }
+.gy__layer--hills-near { bottom: 17%; height: 260px; }
+.gy__layer--trees { bottom: 19%; height: 360px; }
+.gy__layer--fence { bottom: 20%; height: 120px; color: #05020c; }
+.gy__layer--fog-front { bottom: 0; height: 40%; top: auto; z-index: 3; }
+.gy__layer--fog-front .fog { position: absolute; inset: 0; }
+
+.gy__fog-back {
+  bottom: 12%;
+  top: auto;
+  height: 40%;
+}
+
+/* ---------- Scrolling world ---------- */
+.gy__scroller {
+  position: absolute;
+  inset: 0;
+  z-index: 0; /* own stacking context so tombstone z-index stays inside it */
+  overflow-x: auto;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-violet) transparent;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.gy__scroller:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--c-green);
+  border-radius: 0;
+}
+.gy__world {
+  position: relative;
+  height: 100%;
+  min-height: 560px;
+}
+.gy__ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  background: linear-gradient(180deg, transparent 0, #0d0820 14px, #070312 40%, #04010a 100%);
+  border-top: 1px solid rgba(124, 255, 178, 0.05);
+}
+.gy__slot {
+  position: absolute;
+  width: var(--tomb-w);
+  margin-left: calc(var(--tomb-w) / -2); /* centre on the slot's x */
+  transform-origin: 50% 100%;
+}
+
+.gy__slot {
+  transition: left 0.6s var(--ease-out);
+}
+
+.gy__bare {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: min(88vw, 420px);
+  margin: 0;
+  padding: 16px 18px;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  border-radius: 12px;
+  background: rgba(8, 4, 16, 0.88);
+  border: 1px solid rgba(124, 255, 178, 0.3);
+  color: var(--c-bone);
+}
+
+.gy__hint {
+  position: absolute;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  z-index: var(--z-ui);
+  margin: 0;
+  text-align: center;
+  color: var(--c-bone);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 10px #000;
+  pointer-events: none;
+  animation: hint-pulse 2.4s ease-in-out infinite;
+}
+@keyframes hint-pulse {
+  0%, 100% { opacity: 0.55; transform: translateX(0); }
+  50% { opacity: 1; transform: translateX(6px); }
+}
+
+.gy__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-ui);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gy__hint { animation: none; }
+}

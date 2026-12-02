@@ -1,0 +1,47 @@
+.crows {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Outer element travels across the screen, growing and fading as it nears the viewer. */
+.crow {
+  position: absolute;
+  left: 0;
+  opacity: 0;
+  animation: crow-travel var(--dur) cubic-bezier(0.35, 0, 0.6, 1) var(--delay) both;
+  will-change: transform, opacity;
+}
+/* Inner element adds the rise and a gentle wave. */
+.crow__bob {
+  animation: crow-rise var(--dur) ease-in-out var(--delay) both;
+}
+.crow__svg {
+  display: block;
+  transform: scaleX(var(--flip));
+  fill: #05020b;
+  filter: drop-shadow(0 0 5px rgba(124, 255, 178, 0.28));
+}
+.crow__wing {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: crow-flap var(--flap) ease-in-out infinite alternate;
+}
+
+@keyframes crow-travel {
+  0% { opacity: 0; transform: translate3d(var(--from), 0, 0) scale(0.25); }
+  10% { opacity: 0.95; }
+  80% { opacity: 0.95; }
+  100% { opacity: 0; transform: translate3d(var(--to), 0, 0) scale(calc(var(--size) * 1.7)); }
+}
+@keyframes crow-rise {
+  0% { transform: translate3d(0, 0, 0); }
+  30% { transform: translate3d(0, calc(var(--rise) * 0.3 + 2vh), 0); }
+  60% { transform: translate3d(0, calc(var(--rise) * 0.7 - 2vh), 0); }
+  100% { transform: translate3d(0, var(--rise), 0); }
+}
+@keyframes crow-flap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(-0.55); }
+}

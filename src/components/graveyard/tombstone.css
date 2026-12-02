@@ -1,0 +1,241 @@
+.tomb-rise {
+  position: relative;
+  width: var(--tomb-w);
+}
+
+.tomb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-bone);
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.tomb:focus-visible {
+  box-shadow: none;
+}
+.tomb:focus-visible .tomb__stone {
+  outline: 3px solid var(--c-green);
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+
+.tomb__body {
+  display: block;
+  transition: transform 0.35s var(--ease-out), filter 0.35s ease;
+}
+.tomb__stone {
+  position: relative;
+  display: block;
+  width: 200px;
+  height: 260px;
+  transform-origin: 50% 100%;
+  transform: rotate(var(--tilt, 0deg));
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.7));
+  transition: filter 0.35s ease;
+}
+.tomb__art {
+  display: block;
+}
+
+/* ---------- Carved name ---------- */
+.tomb__face {
+  position: absolute;
+  left: 46px;
+  width: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+.tomb__name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-family: var(--font-gothic);
+  font-weight: 700;
+  line-height: 1.05;
+  color: #e6e0d0;
+  text-shadow:
+    0 -1px 0 rgba(0, 0, 0, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 6px rgba(0, 0, 0, 0.6);
+}
+.tomb__name--xl { font-size: 28px; }
+.tomb__name--l { font-size: 22px; }
+.tomb__name--m { font-size: 17px; }
+.tomb__name--s { font-size: 14px; line-height: 1.1; }
+
+/* ---------- Info block ---------- */
+.tomb__info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 2px 6px 0;
+  padding: 8px 8px 9px;
+  border-radius: 8px;
+  background: rgba(8, 4, 16, 0.86);
+  border: 1px solid rgba(124, 255, 178, 0.1);
+  font-size: 12px;
+  line-height: 1.3;
+  color: #f1ecdf;
+}
+.tomb__meta {
+  color: var(--c-green);
+  font-weight: 600;
+}
+.tomb__dates {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #e3dccb;
+}
+.tomb__dates b {
+  color: var(--c-bone-dim);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 10px;
+  margin-right: 3px;
+}
+.tomb__rested {
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  color: #ff8a9a;
+  text-shadow: 0 0 10px rgba(214, 51, 74, 0.5);
+}
+.tomb__epitaph {
+  font-style: italic;
+  color: #f1ecdf;
+}
+
+/* ---------- Hover: lift, wobble, glow ---------- */
+@media (hover: hover) {
+  .tomb:hover .tomb__body,
+  .tomb:focus-visible .tomb__body {
+    transform: translateY(-12px);
+  }
+  .tomb:hover .tomb__stone,
+  .tomb:focus-visible .tomb__stone {
+    animation: wobble 0.7s ease-in-out;
+    filter:
+      drop-shadow(0 0 10px rgba(124, 255, 178, 0.55))
+      drop-shadow(0 0 28px rgba(124, 255, 178, 0.3))
+      drop-shadow(0 10px 14px rgba(0, 0, 0, 0.7));
+  }
+}
+.tomb:active .tomb__body {
+  transform: translateY(-4px) scale(0.98);
+}
+
+@keyframes wobble {
+  0% { transform: rotate(var(--tilt, 0deg)); }
+  20% { transform: rotate(calc(var(--tilt, 0deg) + 1.6deg)); }
+  45% { transform: rotate(calc(var(--tilt, 0deg) - 1.4deg)); }
+  70% { transform: rotate(calc(var(--tilt, 0deg) + 0.8deg)); }
+  100% { transform: rotate(var(--tilt, 0deg)); }
+}
+
+/* ---------- Dust puff when the grave rises ---------- */
+.tomb__dust {
+  position: absolute;
+  left: 50%;
+  bottom: 108px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.tomb__dust i {
+  position: absolute;
+  left: -14px;
+  bottom: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 192, 220, 0.5), transparent 70%);
+  opacity: 0;
+  animation: puff 1s ease-out both;
+  animation-delay: inherit;
+}
+.tomb__dust i:nth-child(1) { --px: -70px; --py: -6px; }
+.tomb__dust i:nth-child(2) { --px: -34px; --py: -22px; }
+.tomb__dust i:nth-child(3) { --px: 0px; --py: -30px; }
+.tomb__dust i:nth-child(4) { --px: 36px; --py: -20px; }
+.tomb__dust i:nth-child(5) { --px: 72px; --py: -4px; }
+
+@keyframes puff {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  25% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(var(--px), var(--py)) scale(2.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tomb:hover .tomb__stone,
+  .tomb:focus-visible .tomb__stone {
+    animation: none;
+  }
+  .tomb:hover .tomb__body,
+  .tomb:focus-visible .tomb__body {
+    transform: none;
+  }
+}
+
+/* ---------- Candles ---------- */
+.candle {
+  --glow: 0.35;
+  position: absolute;
+  bottom: -8px;
+  width: 20px;
+  height: 44px;
+  pointer-events: none;
+}
+.candle--left { left: -10px; }
+.candle--right { right: -10px; }
+.candle svg { position: relative; display: block; }
+.candle__glow {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 90px;
+  height: 90px;
+  margin-left: -45px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 179, 71, 0.8), transparent 65%);
+  opacity: var(--glow);
+  transition: opacity 0.4s ease;
+  animation: candle-flicker var(--flick, 1.2s) ease-in-out var(--phase, 0s) infinite alternate;
+}
+.candle__flame {
+  transform-origin: 50% 100%;
+  animation: flame var(--flick, 1.2s) ease-in-out var(--phase, 0s) infinite alternate;
+}
+
+/* Brighter when its own grave or a neighbouring grave is hovered or focused. */
+.tomb:hover .candle,
+.tomb:focus-visible .candle,
+.gy__slot:has(.tomb:hover) + .gy__slot .candle {
+  --glow: 1;
+}
+.gy__slot:has(.tomb:hover) + .gy__slot .candle__glow,
+.tomb:hover .candle__glow {
+  opacity: 1;
+  animation-duration: 0.35s;
+}
+
+@keyframes candle-flicker {
+  from { transform: scale(0.9); }
+  to { transform: scale(1.12); }
+}
+@keyframes flame {
+  from { transform: scale(1, 0.92) rotate(-3deg); }
+  to { transform: scale(0.94, 1.08) rotate(3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .candle__glow, .candle__flame { animation: none; }
+}
